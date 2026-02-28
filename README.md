@@ -39,6 +39,18 @@ The script:
 - optionally tags words by part of speech (noun, verb, adjective)
 - generates naming candidates for machines and accounts
 
+## Local Requirements
+
+**spaCy>=3.0.0**
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install spacy
+python -m spacy download en_core_web_sm
+```
+
 
 <sub> **Attribution & disclaimer**  
 *Nine Inch Nails lyrics are copyrighted and are owned by their respective rights holders (including Trent Reznor). This repository is for code only. Lyrics used during development are kept local and are not intended to be stored, published, or redistributed here. Outputs are short, transformed fragments intended for generating names (usernames, hostnames, server names), not for reproducing lyrics.*</sub>

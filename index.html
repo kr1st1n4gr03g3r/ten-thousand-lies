@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ten-thousand-lies (local)</title>
+    <style>
+      body { font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; margin: 24px; max-width: 900px; }
+      button { padding: 10px 12px; cursor: pointer; }
+      pre { background: #111; color: #eee; padding: 12px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>ten-thousand-lies (local)</h1>
+    <button id="btn">Print phrases</button>
+    <pre id="out">(click the button)</pre>
+
+    <script>
+      const out = document.getElementById("out");
+      document.getElementById("btn").addEventListener("click", async () => {
+        out.textContent = "loading...";
+        try {
+          const res = await fetch("http://127.0.0.1:5173/phrases");
+          const data = await res.json();
+          out.textContent = (data.phrases || []).join("\n") || "(none)";
+        } catch (e) {
+          out.textContent = "Error. Is the local server running?\n\n" + e;
+        }
+      });
+    </script>
+  </body>
+</html>
