@@ -1,34 +1,40 @@
 # Ten Thousand Lies
 
 ```
-......                                   :!?Y?7??7~.                            
-     .                                .!5#@@@@@@@@@BY.                          
-                                     ~B@@@@@@@@BG&@BGY                          
-                                    ~#@@@@@@@&G?!P@B!?                          
-                                    !#@@@@@@@&YYJP5JP?                          
-                              .^!~7Y&@@@@@@@&#BP55YJ7~                          
-  ...                       :!?JYP&@@@@@#PG#5!~~YGGY.  ..                       
- ....                    .~!7PYY55G#@@@#~^!!!~::^?Y^^!G&#BJ:                    
- .....                .^75G5?GBY5PBB&@@#Y7!77!777?: .G@@@@@&?7^.                
- ......             :?JJB&B#7P@#GG&@@@@#GBGB#PJ?^  .7B&@@@@&@@&G7               
-....:.           .:7YGB#&@&#G&G7~~~?J?5@@&G&@#!  .?#@@@@G&@@#G&#B7              
-..:...        !~!7?YG@@@@@@@@@J        ~B#G@@@Y ^P@@@@GJP@@@&#G~.^^             
-..::.       .^JYJYPP&@@&@@&@@@@Y.       .JYJ7~:..^P@G!Y&@@@G?~    .:            
-:::::   .:^!?77YYP5G#B#GPG#@&B#@B!       .   .:^7P5^~G@@@@Y.       ~            
-^^^^:   ^7PGGBBGGGGJ?J5GBG&@&&&&&#P~     . .:~JGG7!G@@@@B!         ^.           
-^^^^::~^~?P&@#&G5BBGPPB##&@#5B&#&@@@G7.   :7YPY~!B@@@@&7           :.           
-::::!#@BYG#&&@@@&#@#BB&@@@@@@@@@@@@@@@? :!YJ!^..~#@@@G^            ..           
-:::~P@@GPGPG######J::^~7?YPG#&@@@@@@5^   ..  .:!G@@#7              ..           
-:::^B&@@@Y?PBP5P#J .:^^^~~~!!7JPB#P~         .5&#P7.               ..           
-^^^.5BBB###BP?!?&#?:^~~~~~!!7777JY!::.      7#P:                   ..                  
+........                                            .^!?!~~~!!^.                                    
+      .                                          .!5#@@@@@@@@@&BY~                                  
+                                               :Y#@@@@@@@@@@@@@@&@Y                                 
+                                              ~#@@@@@@@@@@&YJG@@P?#^                                
+                                             ^B@@@@@@@@@@BP7~Y#@B~?^                                
+                                             ^P&@@@@@@@@@5JYY5BYJ55.                                
+                                       .^...~G@@@@@@@@@@@@G5YYP??JY.                                
+    ...                              :!7JYG&@@@@@@@&&@@PJJYJPGYP5^                                  
+  ....                            .^?JYYYPB@@@@@@@PJ55BP!~^^?5BP7 ..:!~^                            
+ .....                         .^!775PJYY55G#@@@@G^:^!~~~^::^!Y7:^^5&@@@BJ:                         
+ ......                     .^!JPPY?5&PY55GBB&@@@#J!!~!!^~~!!J!:.:Y@@@@@@@#!~^                      
+ .......                  ^!!?P#BBB7Y&@GP5B@@&@@@#BG5PGBGG5P7^    5&@@@@@@&@@@#J^                   
+........                ^!5GPG#@&B&?5&@GGPPG#@&&@&B@&G#@#!^.   .J#&B@@@@@@@&@####~                  
+...:::.              :^~?PG#&@@@@@&#@&~. . .:^^^J&@@GB@@@#~  :J#@@@@@#JB@@@#PB@GYP~                 
+.::....          :J~77?JYG&@@@@@@@@@@@!          ^G#GB@@@&! ^5@@@@@&J?B@@@&&&&J. .~^                
+...::..        .:~5J?JP5P#&@@@@@@@@@@@@7          .?BP5J!^...:!B@&J~5@@@@@GJ7:     :.               
+::::::.    ...~!!~7JY5YPB&&&&BGG##@&&&&@5:         ..    .::^!GB?.!#@@@@@P:        :^               
+:::^::.   .~7JJ5P5YP5GBP555PGPPGB@@&B#&&@#?.       ..  .:^^?PG?.~P@@@@@&?           ~               
+^^^^^:.  .^7PB##G##PBPG5?7?J5BBB#@&#&&&&#B@#J:     .  :^!YBB577B@@@@@&5:            ^.              
+^^^^^:.~!^~7JP&&@#@PYG&BBGGB###@@@BYG###&@@@@&5~    .^7YG5!:~G@@@@@@B^              ::              
+:::::^P@@BY5B#&&@@@@&##&@&B@@@@@@@@@@@@@@@@@@@@&!.:^?PY7~...^G@@@@@Y.               ::              
+::::^J&@&PYG&#&&&&&&&@@5~^~7?YPG#&@@@@@@@@@@@&Y:  .:~:  :^.:7B@@@G~                 .:              
+::::!B&@&&&P!!YGBBGPBG^....:^^~~!!?J5G#@@@@@P^           .7B@@@G!                   ..              
+:::.:P#@&&@G5GB#PJYG@B^.::^~~^~~!!!!!!?JYPP~            :Y@GY?^                     ..              
+^^^^::JBGBB####BPJ7~7&&B~:^^~~~~~!7777777Y5?!^:..       7&#!                         ..                            
 ```
 
-A username, hostname, servername genrator based on Nine Inch Nails lyrics.
+
 
 ## What this is
-I always get stuck naming things, so I made this as a joke project.
+A username, hostname, servername genrator based on Nine Inch Nails lyrics. When needing to name something I always draw a blank. So, I made a script to take lyrics from your favourite band and turn them into short phrase fragments for personal use.
+
 The script:
-- takes lyrics in
+- Takes lyrics in from an input.txt (which is put into .gitignore for legal reasons)
 - pulls out tight phrase fragments (like `human junk`, `broken machine`, `steady decline`)
 - optionally tags words by part of speech (noun, verb, adjective)
 - generates naming candidates for machines and accounts
