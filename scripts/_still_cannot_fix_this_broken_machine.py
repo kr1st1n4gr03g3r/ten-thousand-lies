@@ -1,7 +1,16 @@
-# _still_cannot_fix_this_broken_machine.py
+# scripts/_still_cannot_fix_this_broken_machine.py
 import json
 import subprocess
+import sys
+import time
+import webbrowser
 from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = ROOT / "scripts"
+SERVER_PY = ROOT / "server" / "server.py"
+INDEX_HTML = ROOT / "web" / "index.html"
 
 
 SCRIPTS = {
@@ -18,15 +27,16 @@ SCRIPTS = {
 
 
 def run_script(script_name: str) -> list[str]:
-    script_path = Path(script_name)
+    script_path = SCRIPTS_DIR / script_name
     if not script_path.exists():
-        raise FileNotFoundError(f"Missing script: {script_name}")
+        raise FileNotFoundError(f"Missing script: {script_path}")
 
     result = subprocess.run(
-        ["python", script_name],
+        [sys.executable, str(script_path)],
         capture_output=True,
         text=True,
         check=False,
+        cwd=str(ROOT),
     )
 
     if result.returncode != 0:
@@ -88,9 +98,26 @@ def read_json(path: Path) -> dict:
         return {}
 
 
-def main() -> int:
-    default_path = Path("words.json")
+def start_local_ui() -> subprocess.Popen:
+    if not SERVER_PY.exists():
+        raise FileNotFoundError(f"Missing server: {SERVER_PY}")
+    if not INDEX_HTML.exists():
+        raise FileNotFoundError(f"Missing page: {INDEX_HTML}")
 
+    proc = subprocess.Popen(
+        [sys.executable, str(SERVER_PY)],
+        cwd=str(ROOT),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    time.sleep(0.4)
+    webbrowser.open(INDEX_HTML.as_uri())
+    return proc
+
+
+def main() -> int:
+    default_path = ROOT / "words.json"
     incoming = build_output()
 
     output_path = default_path
@@ -100,11 +127,11 @@ def main() -> int:
         mode = prompt_choice()
         if mode == "new":
             new_name = prompt_new_filename()
-            output_path = Path(f"{new_name}.json")
+            output_path = ROOT / f"{new_name}.json"
             while output_path.exists():
-                print(f"{output_path} already exists.")
+                print(f"{output_path.name} already exists.")
                 new_name = prompt_new_filename(default=new_name)
-                output_path = Path(f"{new_name}.json")
+                output_path = ROOT / f"{new_name}.json"
 
     if mode == "append" and output_path.exists():
         existing = read_json(output_path)
@@ -116,7 +143,16 @@ def main() -> int:
         json.dumps(final_data, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"Wrote {output_path}")
+    print(f"Wrote {output_path.name}")
+
+    ui_choice = input("Open local UI now? (y/n) ").strip().lower()
+    if ui_choice == "y":
+        proc = start_local_ui()
+        try:
+            input("Local UI opened. Press Enter to stop the server. ")
+        finally:
+            proc.terminate()
+
     return 0
 
 
